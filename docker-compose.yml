@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: company-app-postgres
+    environment:
+      POSTGRES_USER: company_app
+      POSTGRES_PASSWORD: company_app
+      POSTGRES_DB: company_app
+    ports:
+      - '5432:5432'
+    volumes:
+      - company_app_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U company_app -d company_app']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  company_app_pgdata:

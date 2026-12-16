@@ -1,0 +1,34 @@
+{
+  "name": "company-app",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "packageManager": "pnpm@12.29.0",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @company/shared build && pnpm --parallel --filter @company/api --filter @company/web dev",
+    "build": "pnpm -r build",
+    "start": "pnpm --filter @company/api start",
+    "db:generate": "pnpm --filter @company/api db:generate",
+    "db:migrate": "pnpm --filter @company/api db:migrate",
+    "db:seed": "pnpm --filter @company/api db:seed",
+    "job:expire-quotations": "pnpm --filter @company/api job:expire-quotations",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "check": "pnpm lint && pnpm typecheck && pnpm test"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.17.0",
+    "eslint-config-prettier": "10.2.0",
+    "globals": "17.15.0",
+    "prettier": "3.10.3",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.76.0"
+  }
+}
