@@ -25,7 +25,7 @@ export function Dialog({
         role="dialog"
         aria-modal="true"
         aria-labelledby="dialog-title"
-        className="relative z-10 w-full max-w-lg rounded-md border border-border bg-bg p-6 shadow-lg"
+        className="relative z-10 max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-md border border-border bg-bg p-6 shadow-lg"
       >
         <div className="flex items-start justify-between gap-4">
           <h2 id="dialog-title" className="text-lg font-semibold">

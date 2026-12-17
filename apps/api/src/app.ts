@@ -18,6 +18,8 @@ import { settingsRouter } from './modules/settings/routes.js';
 import { logosDir } from './modules/settings/logoUpload.js';
 import { statesRouter } from './modules/states/routes.js';
 import { auditRouter } from './modules/audit/routes.js';
+import { customersRouter } from './modules/customers/routes.js';
+import { productsRouter } from './modules/products/routes.js';
 
 const REDACT_PATHS = [
   'req.headers.authorization',
@@ -95,6 +97,8 @@ export function createApp(): Express {
   apiRouter.use('/settings', settingsRouter);
   apiRouter.use('/states', statesRouter);
   apiRouter.use('/audit-logs', auditRouter);
+  apiRouter.use('/customers', customersRouter);
+  apiRouter.use('/products', productsRouter);
 
   app.use('/api', requireAuth, requirePasswordChangeComplete, apiRouter);
 

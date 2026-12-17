@@ -34,6 +34,26 @@ describe('permissions', () => {
     expect(can('sales_manager', 'invoices.issue')).toBe(false);
     expect(can('salesperson', 'invoices.issue')).toBe(false);
   });
+
+  it('restricts customer conversion, reopening and reassignment to admin and sales manager', () => {
+    for (const action of [
+      'customers.convert',
+      'customers.reopen',
+      'customers.reassign',
+    ] as const) {
+      expect(can('admin', action)).toBe(true);
+      expect(can('sales_manager', action)).toBe(true);
+      expect(can('salesperson', action)).toBe(false);
+      expect(can('accountant', action)).toBe(false);
+    }
+  });
+
+  it('lets admin and sales manager manage products', () => {
+    expect(can('admin', 'products.manage')).toBe(true);
+    expect(can('sales_manager', 'products.manage')).toBe(true);
+    expect(can('salesperson', 'products.manage')).toBe(false);
+    expect(can('accountant', 'products.manage')).toBe(false);
+  });
 });
 
 describe('GSTIN validation', () => {

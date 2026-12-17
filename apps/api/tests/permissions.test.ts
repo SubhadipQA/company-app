@@ -82,6 +82,63 @@ describe('role permission matrix', () => {
       successStatus: 200,
     },
     { name: 'read states', method: 'get', path: '/api/states', allowed: roles, successStatus: 200 },
+    {
+      name: 'list customers',
+      method: 'get',
+      path: '/api/customers',
+      allowed: roles,
+      successStatus: 200,
+    },
+    {
+      name: 'create customer',
+      method: 'post',
+      path: '/api/customers',
+      body: { name: 'Matrix Customer' },
+      allowed: ['admin', 'sales_manager', 'salesperson'],
+      successStatus: 201,
+    },
+    {
+      name: 'export customers',
+      method: 'get',
+      path: '/api/customers/export.xlsx',
+      allowed: ['admin', 'sales_manager', 'salesperson'],
+      successStatus: 200,
+    },
+    {
+      name: 'convert customer',
+      method: 'post',
+      path: '/api/customers/999999/convert',
+      allowed: ['admin', 'sales_manager'],
+      successStatus: 404,
+    },
+    {
+      name: 'list products',
+      method: 'get',
+      path: '/api/products',
+      allowed: roles,
+      successStatus: 200,
+    },
+    {
+      name: 'create product',
+      method: 'post',
+      path: '/api/products',
+      body: {
+        name: 'Matrix Product',
+        type: 'service',
+        unit: 'service',
+        unitPrice: '100.00',
+        gstRate: 18,
+      },
+      allowed: ['admin', 'sales_manager'],
+      successStatus: 201,
+    },
+    {
+      name: 'export products',
+      method: 'get',
+      path: '/api/products/export.xlsx',
+      allowed: ['admin', 'sales_manager', 'salesperson'],
+      successStatus: 200,
+    },
   ];
 
   for (const role of roles) {

@@ -1,7 +1,9 @@
 import {
+  Building2,
   ClipboardList,
   LayoutDashboard,
   LogOut,
+  Package,
   ScrollText,
   Settings,
   Users,
@@ -19,6 +21,13 @@ const navItems: Array<{
   action?: Action;
 }> = [
   { to: '/', label: 'Dashboard', icon: LayoutDashboard },
+  {
+    to: '/customers',
+    label: 'Leads & customers',
+    icon: Building2,
+    action: 'customers.read',
+  },
+  { to: '/products', label: 'Products', icon: Package, action: 'products.read' },
   { to: '/users', label: 'Users', icon: Users, action: 'users.manage' },
   { to: '/settings', label: 'Company settings', icon: Settings, action: 'settings.read' },
   {
@@ -31,6 +40,8 @@ const navItems: Array<{
 ];
 
 const titles: Array<{ prefix: string; title: string }> = [
+  { prefix: '/customers', title: 'Leads & customers' },
+  { prefix: '/products', title: 'Products & services' },
   { prefix: '/users', title: 'Users' },
   { prefix: '/settings', title: 'Company settings' },
   { prefix: '/outcome-reasons', title: 'Outcome reasons' },

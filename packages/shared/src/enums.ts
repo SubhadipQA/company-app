@@ -9,4 +9,29 @@ export const ROLE_LABELS: Record<UserRole, string> = {
   accountant: 'Accountant',
 };
 
+export const CUSTOMER_KINDS = ['lead', 'customer'] as const;
+export type CustomerKind = (typeof CUSTOMER_KINDS)[number];
+
+export const LEAD_STATUSES = ['new', 'contacted', 'lost'] as const;
+export type LeadStatus = (typeof LEAD_STATUSES)[number];
+
+export const PRODUCT_TYPES = ['goods', 'service'] as const;
+export type ProductType = (typeof PRODUCT_TYPES)[number];
+
+export const PRODUCT_UNITS = [
+  'nos',
+  'hrs',
+  'days',
+  'months',
+  'kg',
+  'litre',
+  'box',
+  'set',
+  'service',
+] as const;
+export type ProductUnit = (typeof PRODUCT_UNITS)[number];
+
+export const GST_RATES = [0, 5, 12, 18, 28] as const;
+export type GstRate = (typeof GST_RATES)[number];
+
 export const MIN_PASSWORD_LENGTH = 10;

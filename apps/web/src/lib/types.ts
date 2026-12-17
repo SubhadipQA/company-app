@@ -1,4 +1,4 @@
-import type { UserRole } from '@company/shared';
+import type { CustomerKind, LeadStatus, ProductType, ProductUnit, UserRole } from '@company/shared';
 
 export interface User {
   id: number;
@@ -70,4 +70,58 @@ export interface Paginated<T> {
 
 export interface Single<T> {
   data: T;
+}
+
+export interface Customer {
+  id: number;
+  kind: CustomerKind;
+  leadStatus: LeadStatus;
+  name: string;
+  companyName: string;
+  email: string;
+  phone: string;
+  gstin: string | null;
+  pan: string | null;
+  billingAddressLine1: string;
+  billingAddressLine2: string;
+  billingCity: string;
+  billingStateCode: string | null;
+  billingPincode: string;
+  source: string;
+  notes: string;
+  ownerId: number;
+  ownerName: string | null;
+  convertedAt: string | null;
+  deletedAt: string | null;
+  createdById: number;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface CustomerDetail extends Customer {
+  quotations: unknown[];
+  salesOrders: unknown[];
+  invoices: unknown[];
+  payments: unknown[];
+  outstandingBalance: string;
+}
+
+export interface CustomerSaveResponse extends Single<Customer> {
+  duplicates?: Customer[];
+}
+
+export interface Product {
+  id: number;
+  name: string;
+  type: ProductType;
+  sku: string | null;
+  hsnSac: string;
+  unit: ProductUnit;
+  unitPrice: string;
+  gstRate: number;
+  description: string;
+  isActive: boolean;
+  deletedAt: string | null;
+  createdAt: string;
+  updatedAt: string;
 }
