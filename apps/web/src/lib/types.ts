@@ -1,4 +1,13 @@
-import type { CustomerKind, LeadStatus, ProductType, ProductUnit, UserRole } from '@company/shared';
+import type {
+  CustomerKind,
+  EmailStatus,
+  LeadStatus,
+  OutcomeReasonType,
+  ProductType,
+  ProductUnit,
+  QuotationStatus,
+  UserRole,
+} from '@company/shared';
 
 export interface User {
   id: number;
@@ -124,4 +133,102 @@ export interface Product {
   deletedAt: string | null;
   createdAt: string;
   updatedAt: string;
+}
+
+export interface QuotationLine {
+  id: number;
+  quotationId: number;
+  sortOrder: number;
+  productId: number | null;
+  description: string;
+  hsnSac: string;
+  quantity: string;
+  unit: ProductUnit;
+  unitPrice: string;
+  gstRate: number;
+  taxableAmount: string;
+  cgst: string;
+  sgst: string;
+  igst: string;
+  lineTotal: string;
+}
+
+export interface Quotation {
+  id: number;
+  quotationNumber: string;
+  revision: number;
+  rootQuotationId: number | null;
+  customerId: number;
+  customerName: string | null;
+  ownerId: number;
+  ownerName: string | null;
+  status: QuotationStatus;
+  issueDate: string;
+  validUntil: string;
+  placeOfSupplyStateCode: string | null;
+  placeOfSupplyStateName: string | null;
+  subtotal: string;
+  cgstTotal: string;
+  sgstTotal: string;
+  igstTotal: string;
+  roundOff: string;
+  grandTotal: string;
+  terms: string;
+  notes: string;
+  submittedAt: string | null;
+  approvedById: number | null;
+  approvedByName: string | null;
+  approvedAt: string | null;
+  rejectionComment: string | null;
+  sentAt: string | null;
+  closedAt: string | null;
+  closedById: number | null;
+  outcomeReasonId: number | null;
+  outcomeReasonLabel: string | null;
+  outcomeNote: string;
+  competitorName: string | null;
+  outcomeValue: string | null;
+  deletedAt: string | null;
+  createdById: number;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface QuotationDetail extends Quotation {
+  lines: QuotationLine[];
+}
+
+export interface OutcomeReason {
+  id: number;
+  type: OutcomeReasonType;
+  label: string;
+  sortOrder: number;
+  isActive: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface EmailLog {
+  id: number;
+  entityType: string;
+  entityId: number;
+  toEmails: string[];
+  ccEmails: string[];
+  subject: string;
+  status: EmailStatus;
+  error: string | null;
+  sentById: number;
+  sentByName: string | null;
+  sentAt: string;
+}
+
+export interface QuotationHistoryEntry {
+  id: number;
+  action: string;
+  userId: number | null;
+  userName: string | null;
+  before: unknown;
+  after: unknown;
+  ipAddress: string | null;
+  createdAt: string;
 }

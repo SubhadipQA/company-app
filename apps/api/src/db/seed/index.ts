@@ -6,11 +6,32 @@ import { APP_NAME } from '@company/shared';
 import { env } from '../../env.js';
 import { pool } from '../client.js';
 import { withTx } from '../withTx.js';
+import { outcomeReasons } from '../schema/quotations.js';
 import { companySettings } from '../schema/settings.js';
 import { states } from '../schema/states.js';
 import { users } from '../schema/users.js';
 import { GST_STATES } from '../../support/gstStates.js';
 import { hashPassword } from '../../support/password.js';
+
+const DEFAULT_OUTCOME_REASONS = {
+  won: [
+    'Best price',
+    'Product or service fit',
+    'Existing relationship',
+    'Fast response',
+    'Referral',
+    'Other',
+  ],
+  lost: [
+    'Price too high',
+    'Chose a competitor',
+    'No budget',
+    'No response',
+    'Requirements changed',
+    'Timing not right',
+    'Other',
+  ],
+} as const;
 
 export async function seedDatabase(): Promise<void> {
   const adminEmail = env.SEED_ADMIN_EMAIL.trim().toLowerCase();
@@ -44,6 +65,22 @@ export async function seedDatabase(): Promise<void> {
         isActive: true,
         mustChangePassword: true,
       });
+    }
+
+    for (const type of ['won', 'lost'] as const) {
+      const existing = await tx
+        .select({ label: outcomeReasons.label })
+        .from(outcomeReasons)
+        .where(sql`${outcomeReasons.type} = ${type}`);
+
+      const existingLabels = new Set(existing.map((row) => row.label));
+      const labels = DEFAULT_OUTCOME_REASONS[type];
+      const missing = labels
+        .map((label, index) => ({ type, label, sortOrder: index + 1 }))
+        .filter((row) => !existingLabels.has(row.label));
+      if (missing.length > 0) {
+        await tx.insert(outcomeReasons).values(missing);
+      }
     }
   });
 }

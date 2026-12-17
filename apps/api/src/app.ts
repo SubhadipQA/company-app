@@ -20,6 +20,8 @@ import { statesRouter } from './modules/states/routes.js';
 import { auditRouter } from './modules/audit/routes.js';
 import { customersRouter } from './modules/customers/routes.js';
 import { productsRouter } from './modules/products/routes.js';
+import { quotationsRouter } from './modules/quotations/routes.js';
+import { outcomeReasonsRouter } from './modules/outcomeReasons/routes.js';
 
 const REDACT_PATHS = [
   'req.headers.authorization',
@@ -99,6 +101,8 @@ export function createApp(): Express {
   apiRouter.use('/audit-logs', auditRouter);
   apiRouter.use('/customers', customersRouter);
   apiRouter.use('/products', productsRouter);
+  apiRouter.use('/quotations', quotationsRouter);
+  apiRouter.use('/outcome-reasons', outcomeReasonsRouter);
 
   app.use('/api', requireAuth, requirePasswordChangeComplete, apiRouter);
 

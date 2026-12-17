@@ -12,6 +12,9 @@ import { NotFoundPage } from '@/features/errors/pages/NotFoundPage';
 import { HomePage } from '@/features/home/pages/HomePage';
 import { OutcomeReasonsPage } from '@/features/outcome-reasons/pages/OutcomeReasonsPage';
 import { ProductsPage } from '@/features/products/pages/ProductsPage';
+import { QuotationDetailPage } from '@/features/quotations/pages/QuotationDetailPage';
+import { QuotationEditorPage } from '@/features/quotations/pages/QuotationEditorPage';
+import { QuotationsPage } from '@/features/quotations/pages/QuotationsPage';
 import { SettingsPage } from '@/features/settings/pages/SettingsPage';
 import { UsersPage } from '@/features/users/pages/UsersPage';
 
@@ -51,6 +54,38 @@ export function AppRoutes() {
             }
           />
           <Route
+            path="quotations"
+            element={
+              <RequireAction action="quotations.read">
+                <QuotationsPage />
+              </RequireAction>
+            }
+          />
+          <Route
+            path="quotations/new"
+            element={
+              <RequireAction action="quotations.manage">
+                <QuotationEditorPage />
+              </RequireAction>
+            }
+          />
+          <Route
+            path="quotations/:id"
+            element={
+              <RequireAction action="quotations.read">
+                <QuotationDetailPage />
+              </RequireAction>
+            }
+          />
+          <Route
+            path="quotations/:id/edit"
+            element={
+              <RequireAction action="quotations.manage">
+                <QuotationEditorPage />
+              </RequireAction>
+            }
+          />
+          <Route
             path="users"
             element={
               <RequireAction action="users.manage">
@@ -69,7 +104,7 @@ export function AppRoutes() {
           <Route
             path="outcome-reasons"
             element={
-              <RequireAction action="outcomeReasons.read">
+              <RequireAction action="outcomeReasons.manage">
                 <OutcomeReasonsPage />
               </RequireAction>
             }

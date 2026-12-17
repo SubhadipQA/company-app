@@ -1,6 +1,7 @@
 import {
   Building2,
   ClipboardList,
+  FileText,
   LayoutDashboard,
   LogOut,
   Package,
@@ -28,13 +29,14 @@ const navItems: Array<{
     action: 'customers.read',
   },
   { to: '/products', label: 'Products', icon: Package, action: 'products.read' },
+  { to: '/quotations', label: 'Quotations', icon: FileText, action: 'quotations.read' },
   { to: '/users', label: 'Users', icon: Users, action: 'users.manage' },
   { to: '/settings', label: 'Company settings', icon: Settings, action: 'settings.read' },
   {
     to: '/outcome-reasons',
     label: 'Outcome reasons',
     icon: ClipboardList,
-    action: 'outcomeReasons.read',
+    action: 'outcomeReasons.manage',
   },
   { to: '/audit-logs', label: 'Audit log', icon: ScrollText, action: 'audit.read' },
 ];
@@ -42,6 +44,7 @@ const navItems: Array<{
 const titles: Array<{ prefix: string; title: string }> = [
   { prefix: '/customers', title: 'Leads & customers' },
   { prefix: '/products', title: 'Products & services' },
+  { prefix: '/quotations', title: 'Quotations' },
   { prefix: '/users', title: 'Users' },
   { prefix: '/settings', title: 'Company settings' },
   { prefix: '/outcome-reasons', title: 'Outcome reasons' },
@@ -56,8 +59,12 @@ export function AppShell() {
 
   if (!user) return null;
 
-  const title = titles.find((item) => location.pathname.startsWith(item.prefix))?.title ?? 'Dashboard';
-  const visibleItems = navItems.filter((item) => !item.action || can(user.role, item.action));
+  const title =
+    titles.find((item) => location.pathname.startsWith(item.prefix))?.title ??
+    'Dashboard';
+  const visibleItems = navItems.filter(
+    (item) => !item.action || can(user.role, item.action),
+  );
 
   const onLogout = async () => {
     await logout();
