@@ -28,3 +28,10 @@ export class RateLimitedError extends Error {
     this.name = 'RateLimitedError';
   }
 }
+
+export class PasswordChangeRequiredError extends Error {
+  constructor(message = 'You must change your password before continuing') {
+    super(message);
+    this.name = 'PasswordChangeRequiredError';
+  }
+}

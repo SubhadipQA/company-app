@@ -11,5 +11,14 @@ export async function truncateAllPublicTables(): Promise<void> {
     .map((row) => `"${row.tablename.replaceAll('"', '""')}"`)
     .join(', ');
 
-  await pool.query(`truncate table ${tableList} restart identity cascade`);
+  await pool.query('begin');
+  try {
+    await pool.query('alter table if exists "audit_logs" disable trigger user');
+    await pool.query(`truncate table ${tableList} restart identity cascade`);
+    await pool.query('alter table if exists "audit_logs" enable trigger user');
+    await pool.query('commit');
+  } catch (error) {
+    await pool.query('rollback');
+    throw error;
+  }
 }

@@ -1,13 +1,23 @@
-import express, { type Express } from 'express';
+import express, { Router, type Express } from 'express';
 import helmet from 'helmet';
 import { pino } from 'pino';
 import { pinoHttp } from 'pino-http';
+import session from 'express-session';
+import connectPgSimple from 'connect-pg-simple';
 
 import { env } from './env.js';
 import { pool } from './db/client.js';
 import { errorHandler } from './middleware/errorHandler.js';
 import { originCheck } from './middleware/originCheck.js';
 import { NotFoundError } from './support/errors.js';
+import { requireAuth, requirePasswordChangeComplete } from './middleware/auth.js';
+import { SESSION_COOKIE_NAME, SESSION_MAX_AGE_MS } from './support/session.js';
+import { authRouter } from './modules/auth/routes.js';
+import { usersRouter } from './modules/users/routes.js';
+import { settingsRouter } from './modules/settings/routes.js';
+import { logosDir } from './modules/settings/logoUpload.js';
+import { statesRouter } from './modules/states/routes.js';
+import { auditRouter } from './modules/audit/routes.js';
 
 const REDACT_PATHS = [
   'req.headers.authorization',
@@ -27,6 +37,7 @@ const REDACT_PATHS = [
 export function createApp(): Express {
   const app = express();
   app.disable('x-powered-by');
+  app.set('trust proxy', 1);
 
   const logger = pino({
     level:
@@ -56,6 +67,36 @@ export function createApp(): Express {
       res.status(503).json({ status: 'error', database: 'unavailable' });
     }
   });
+
+  const PgSessionStore = connectPgSimple(session);
+  app.use(
+    session({
+      name: SESSION_COOKIE_NAME,
+      secret: env.SESSION_SECRET,
+      store: new PgSessionStore({ pool, tableName: 'session', createTableIfMissing: false }),
+      resave: false,
+      saveUninitialized: false,
+      rolling: false,
+      cookie: {
+        httpOnly: true,
+        sameSite: 'lax',
+        secure: env.NODE_ENV === 'production',
+        maxAge: SESSION_MAX_AGE_MS,
+      },
+    }),
+  );
+
+  app.use('/uploads', express.static(logosDir, { index: false, fallthrough: true }));
+
+  app.use('/api/auth', authRouter);
+
+  const apiRouter = Router();
+  apiRouter.use('/users', usersRouter);
+  apiRouter.use('/settings', settingsRouter);
+  apiRouter.use('/states', statesRouter);
+  apiRouter.use('/audit-logs', auditRouter);
+
+  app.use('/api', requireAuth, requirePasswordChangeComplete, apiRouter);
 
   app.use((_req, _res, next) => {
     next(new NotFoundError('Route not found'));

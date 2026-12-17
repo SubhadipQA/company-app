@@ -25,7 +25,7 @@ const envSchema = z.object({
   MAIL_FROM_NAME: z.string().min(1),
   MAIL_FROM_ADDRESS: z.email(),
   SEED_ADMIN_EMAIL: z.email(),
-  SEED_ADMIN_PASSWORD: z.string().min(8),
+  SEED_ADMIN_PASSWORD: z.string().min(10),
 });
 
 export type Env = z.infer<typeof envSchema>;

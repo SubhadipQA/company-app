@@ -6,6 +6,7 @@ import { BusinessRuleError } from '@company/shared';
 import {
   ForbiddenError,
   NotFoundError,
+  PasswordChangeRequiredError,
   RateLimitedError,
   UnauthenticatedError,
 } from '../support/errors.js';
@@ -70,9 +71,32 @@ export const errorHandler: ErrorRequestHandler = (err, req, res, _next) => {
     return;
   }
 
+  if (err instanceof PasswordChangeRequiredError) {
+    res.status(403).json({
+      error: { code: 'PASSWORD_CHANGE_REQUIRED', message: err.message, details: {} },
+    });
+    return;
+  }
+
   if (err instanceof RateLimitedError) {
     res.status(429).json({
       error: { code: 'RATE_LIMITED', message: err.message, details: {} },
+    });
+    return;
+  }
+
+  if (
+    typeof err === 'object' &&
+    err !== null &&
+    'name' in err &&
+    (err as { name?: string }).name === 'MulterError'
+  ) {
+    res.status(422).json({
+      error: {
+        code: 'BUSINESS_RULE',
+        message: 'Logo upload failed',
+        details: { reason: (err as { code?: string }).code ?? 'UPLOAD_ERROR' },
+      },
     });
     return;
   }

@@ -1,15 +1,11 @@
 import request from 'supertest';
-import { afterAll, describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import { createApp } from '../src/app.js';
 import { pool } from '../src/db/client.js';
 import { env } from '../src/env.js';
 
 const app = createApp();
-
-afterAll(async () => {
-  await pool.end();
-});
 
 describe('GET /healthz', () => {
   it('returns OK when the database is reachable', async () => {
@@ -30,7 +26,7 @@ describe('GET /healthz', () => {
 
 describe('API middleware', () => {
   it('returns the standard error shape for unknown routes', async () => {
-    const response = await request(app).get('/api/does-not-exist');
+    const response = await request(app).get('/does-not-exist');
     expect(response.status).toBe(404);
     expect(response.body).toEqual({
       error: {
@@ -43,7 +39,7 @@ describe('API middleware', () => {
 
   it('rejects non-GET requests from a different origin', async () => {
     const response = await request(app)
-      .post('/api/does-not-exist')
+      .post('/does-not-exist')
       .set('Origin', 'https://evil.example')
       .send({});
     expect(response.status).toBe(403);
@@ -52,7 +48,7 @@ describe('API middleware', () => {
 
   it('allows same-origin non-GET requests through to routing', async () => {
     const response = await request(app)
-      .post('/api/does-not-exist')
+      .post('/does-not-exist')
       .set('Origin', env.APP_URL)
       .send({});
     expect(response.status).toBe(404);
@@ -60,7 +56,7 @@ describe('API middleware', () => {
 
   it('maps malformed JSON to a validation error', async () => {
     const response = await request(app)
-      .post('/api/does-not-exist')
+      .post('/does-not-exist')
       .set('Origin', env.APP_URL)
       .set('Content-Type', 'application/json')
       .send('{not-json');

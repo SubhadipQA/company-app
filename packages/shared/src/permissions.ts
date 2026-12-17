@@ -1,0 +1,101 @@
+import type { UserRole } from './enums.js';
+
+export const ACTIONS = [
+  'dashboard.read',
+  'customers.read',
+  'customers.manage',
+  'products.read',
+  'products.manage',
+  'quotations.read',
+  'quotations.manage',
+  'quotations.approve',
+  'salesOrders.read',
+  'salesOrders.manage',
+  'invoices.read',
+  'invoices.manage',
+  'invoices.issue',
+  'payments.read',
+  'payments.record',
+  'payments.void',
+  'exports.sales',
+  'exports.finance',
+  'email.send',
+  'users.manage',
+  'settings.read',
+  'settings.manage',
+  'audit.read',
+  'audit.export',
+  'states.read',
+  'outcomeReasons.read',
+  'outcomeReasons.manage',
+] as const;
+
+export type Action = (typeof ACTIONS)[number];
+
+const ROLE_ACTIONS: Record<UserRole, readonly Action[]> = {
+  admin: ACTIONS,
+  sales_manager: [
+    'dashboard.read',
+    'customers.read',
+    'customers.manage',
+    'products.read',
+    'products.manage',
+    'quotations.read',
+    'quotations.manage',
+    'quotations.approve',
+    'salesOrders.read',
+    'salesOrders.manage',
+    'invoices.read',
+    'payments.read',
+    'exports.sales',
+    'email.send',
+    'settings.read',
+    'states.read',
+    'outcomeReasons.read',
+  ],
+  salesperson: [
+    'dashboard.read',
+    'customers.read',
+    'customers.manage',
+    'products.read',
+    'quotations.read',
+    'quotations.manage',
+    'salesOrders.read',
+    'salesOrders.manage',
+    'invoices.read',
+    'exports.sales',
+    'email.send',
+    'settings.read',
+    'states.read',
+    'outcomeReasons.read',
+  ],
+  accountant: [
+    'dashboard.read',
+    'customers.read',
+    'products.read',
+    'quotations.read',
+    'salesOrders.read',
+    'invoices.read',
+    'invoices.manage',
+    'invoices.issue',
+    'payments.read',
+    'payments.record',
+    'payments.void',
+    'exports.finance',
+    'email.send',
+    'settings.read',
+    'states.read',
+    'outcomeReasons.read',
+  ],
+};
+
+const ACTION_SETS: Record<UserRole, ReadonlySet<Action>> = {
+  admin: new Set(ROLE_ACTIONS.admin),
+  sales_manager: new Set(ROLE_ACTIONS.sales_manager),
+  salesperson: new Set(ROLE_ACTIONS.salesperson),
+  accountant: new Set(ROLE_ACTIONS.accountant),
+};
+
+export function can(role: UserRole, action: Action): boolean {
+  return ACTION_SETS[role].has(action);
+}
